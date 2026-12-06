@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Blazium Games support
+    url: https://github.com/blazium-games/support/issues
+    about: Questions about publishing a Phaser game
