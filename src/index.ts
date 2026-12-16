@@ -59,6 +59,7 @@ export const lifecycle = {
 export const auth = {
   getState: () => call("auth.getState"),
   promptSignIn: () => call("auth.promptSignIn"),
+  logout: () => call("auth.logout"),
 };
 
 export const hostApi = {
@@ -78,6 +79,37 @@ export const lobby = {
   token: () => call("lobby.token"),
   iceServers: () => call("lobby.iceServers"),
   forget: () => call("lobby.forget"),
+  send: (actionId: string, params: Record<string, unknown> = {}) => call("lobby.send", { action_id: actionId, params }),
+  start: (params: Record<string, unknown> = {}) => call("lobby.start", { params }),
+  ready: (ready = true) => call("lobby.ready", { ready }),
+  kick: (peerId: string) => call("lobby.kick", { peer_id: peerId }),
+  chat: (message: string) => call("lobby.chat", { message }),
+  data: (keys?: string[]) => call("lobby.data", keys ? { keys } : {}),
+};
+
+export const bugs = {
+  report: (message: string, extra: Record<string, unknown> = {}) => call("bugs.report", { message, ...extra }),
+  notices: () => call("bugs.notices"),
+  ack: (uids: string[]) => call("bugs.ack", { uids }),
+};
+
+export const patches = {
+  notices: () => call("patches.notices"),
+  ack: (uids: string[]) => call("patches.ack", { uids }),
+};
+
+export const player = {
+  ownership: () => call("player.ownership"),
+  progress: () => call("player.progress"),
+  achievement: (slug: string) => call("player.achievement", { slug }),
+  stat: (slug: string, value: number) => call("player.stat", { slug, value }),
+  event: (event: string, extra: Record<string, unknown> = {}) => call("player.event", { event, ...extra }),
+  events: (events: unknown[], requestId: string) => call("player.events", { events, request_id: requestId }),
+  transfer: (body: Record<string, unknown>) => call("player.transfer", body),
+};
+
+export const chat = {
+  token: () => call("chat.token"),
 };
 
 function payload(json: string): Record<string, unknown> {
